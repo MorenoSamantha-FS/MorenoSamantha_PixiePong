@@ -142,26 +142,28 @@ const gameCompleted = new Promise((resolve) => {
    ========================================================== */
 
 /*
-   EXTRA CREDIT FEATURE: BORDER COLOR CHANGE
-
-   A. Identify which border was touched.
-
-   B. Check whether that border has already been recorded.
-
-   C. When the border is hit for the first time, update
-      its stored collision state.
-
-   D. Change the border from its original color to the
-      selected completed-border color.
-
-   E. Leave previously hit borders in their completed color.
-
-   F. Visually distinguish completed borders from borders
-      that have not yet been touched.
-
-   G. Use these color changes to help demonstrate the
-      collision-tracking functionality.
+   Record each border's first collision and change its
+   color to simulate a fluorescent tube turning on.
 */
+
+function lightUpBorder(borderName, borderGraphic) {
+  if (!hitBorders.has(borderName)) {
+    hitBorders.add(borderName);
+
+    // Horizontal borders use width; vertical borders use height.
+    if (borderName === "top" || borderName === "bottom") {
+      borderGraphic
+        .clear()
+        .rect(0, 0, GAME_WIDTH, BORDER_THICKNESS)
+        .fill(BORDER_ON_COLOR);
+    } else {
+      borderGraphic
+        .clear()
+        .rect(0, 0, BORDER_THICKNESS, GAME_HEIGHT)
+        .fill(BORDER_ON_COLOR);
+    }
+  }
+}
 
 /* ==========================================================
    8. DETECT COLLISIONS AND REVERSE DIRECTION
