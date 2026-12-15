@@ -1,0 +1,14 @@
+
+# ==========================================================
+# PIXIE PONG - GITIGNORE
+# ==========================================================
+
+# 1. Ignore operating-system-generated files.
+
+# 2. Ignore temporary editor and backup files if needed.
+
+# 3. Ignore dependency folders if we install local
+#    packages later in development.
+
+# 4. Keep our HTML, CSS, JavaScript, and README files
+#    tracked in the GitHub repository.

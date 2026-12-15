@@ -1,0 +1,81 @@
+/* ==========================================================
+   PIXIE PONG - MAIN STYLESHEET
+   ========================================================== */
+
+/* ==========================================================
+   1. GLOBAL PAGE STYLES
+   ========================================================== */
+
+/*
+   A. Reset default page margins.
+
+   B. Apply consistent box sizing.
+
+   C. Choose a readable font.
+
+   D. Set the page background color.
+
+   E. Ensure the layout works on different screen sizes.
+*/
+
+/* ==========================================================
+   2. PAGE HEADER
+   ========================================================== */
+
+/*
+   A. Style the Pixie Pong heading.
+
+   B. Center the heading above the game.
+
+   C. Add appropriate spacing.
+
+   D. Style a short explanation of the objective.
+
+   E. Maintain sufficient contrast for readability.
+*/
+
+/* ==========================================================
+   3. GAME CONTAINER
+   ========================================================== */
+
+/*
+   A. Center the PixiJS canvas horizontally.
+
+   B. Keep the canvas within the available screen width.
+
+   C. Preserve the canvas's square proportions.
+
+   D. Add spacing around the game.
+
+   E. Avoid clipping the game's visible borders.
+*/
+
+/* ==========================================================
+   4. CANVAS DISPLAY
+   ========================================================== */
+
+/*
+   A. Make the canvas display as a block element.
+
+   B. Prevent unwanted inline-element spacing.
+
+   C. Allow the canvas to scale down on smaller screens.
+
+   D. Keep the actual game coordinates consistent with
+      the dimensions configured in JavaScript.
+*/
+
+/* ==========================================================
+   5. RESPONSIVE LAYOUT
+   ========================================================== */
+
+/*
+   A. Adjust page spacing on smaller screens.
+
+   B. Reduce heading sizes if needed.
+
+   C. Keep the full game visible without horizontal
+      scrolling.
+
+   D. Preserve the game's proportions when resized.
+*/
