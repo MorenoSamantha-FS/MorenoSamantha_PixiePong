@@ -32,8 +32,8 @@ const CIRCLE_INITIAL_Y = GAME_HEIGHT / 2;
 /* H. Set its horizontal and vertical velocities.
    I. Use different horizontal and vertical movement values
    to avoid a perfectly repetitive diagonal path. */
-const CIRCLE_VELOCITY_X = 3;
-const CIRCLE_VELOCITY_Y = 2;
+let CIRCLE_VELOCITY_X = 3;
+let CIRCLE_VELOCITY_Y = 2;
 
 /* ==========================================================
    2. INITIALIZE THE PIXIJS APPLICATION
@@ -170,72 +170,72 @@ function lightUpBorder(borderName, borderGraphic) {
    ========================================================== */
 
 /*
-   A. Determine the inside boundaries of the four borders.
+   Detect when the circle reaches a border, accounting for
+   its radius and the border thickness.
 
-   B. Account for the circle's radius so its outer edge
-      contacts the border before reversing direction.
+   Reverse the appropriate velocity to make the circle
+   bounce, and record which border was touched.
 
-   C. Check whether the circle has reached the right border.
-
-      - Record the collision.
-      - Change the border color if necessary.
-      - Reverse horizontal velocity.
-      - Keep the circle inside the playing area.
-
-   D. Check whether the circle has reached the left border.
-
-      - Record the collision.
-      - Change the border color if necessary.
-      - Reverse horizontal velocity.
-      - Keep the circle inside the playing area.
-
-   E. Check whether the circle has reached the bottom border.
-
-      - Record the collision.
-      - Change the border color if necessary.
-      - Reverse vertical velocity.
-      - Keep the circle inside the playing area.
-
-   F. Check whether the circle has reached the top border.
-
-      - Record the collision.
-      - Change the border color if necessary.
-      - Reverse vertical velocity.
-      - Keep the circle inside the playing area.
-
-   G. After a collision, check whether all four borders
-      have been recorded as hit.
-
-   H. Allow the game to continue if any border remains
-      unvisited.
+   Resolve the game Promise once all four unique borders
+   have been hit.
 */
+
+function checkCollisions() {
+  // Calculate the boundaries inside the four borders.
+  const minX = BORDER_THICKNESS + CIRCLE_RADIUS;
+  const maxX = GAME_WIDTH - BORDER_THICKNESS - CIRCLE_RADIUS;
+  const minY = BORDER_THICKNESS + CIRCLE_RADIUS;
+  const maxY = GAME_HEIGHT - BORDER_THICKNESS - CIRCLE_RADIUS;
+
+  // RIGHT BORDER
+  if (circle.x >= maxX) {
+    circle.x = maxX;
+    CIRCLE_VELOCITY_X = -Math.abs(CIRCLE_VELOCITY_X);
+    lightUpBorder("right", rightBorder);
+  }
+
+  // LEFT BORDER
+  else if (circle.x <= minX) {
+    circle.x = minX;
+    CIRCLE_VELOCITY_X = Math.abs(CIRCLE_VELOCITY_X);
+    lightUpBorder("left", leftBorder);
+  }
+
+  // BOTTOM BORDER
+  if (circle.y >= maxY) {
+    circle.y = maxY;
+    CIRCLE_VELOCITY_Y = -Math.abs(CIRCLE_VELOCITY_Y);
+    lightUpBorder("bottom", bottomBorder);
+  }
+
+  // TOP BORDER
+  else if (circle.y <= minY) {
+    circle.y = minY;
+    CIRCLE_VELOCITY_Y = Math.abs(CIRCLE_VELOCITY_Y);
+    lightUpBorder("top", topBorder);
+  }
+
+  // All four unique borders must be hit before completion.
+  if (hitBorders.size === 4) {
+    resolveGame();
+  }
+}
 
 /* ==========================================================
    9. CREATE THE ANIMATION TICKER
    ========================================================== */
 
 /*
-   A. Use PixiJS's built-in ticker to update the game.
-
-   B. Run the animation callback on each frame.
-
-   C. Update the circle's horizontal position using
-      its horizontal velocity.
-
-   D. Update the circle's vertical position using
-      its vertical velocity.
-
-   E. Check for collisions after updating its position.
-
-   F. Reverse the appropriate velocity when a collision
-      occurs.
-
-   G. Continue moving the circle while the Promise
-      remains pending.
-
-   H. Avoid using an infinite while loop because it
-      would block the browser's normal execution.
+   Update the circle's position each frame, then check
+   whether it has reached any of the four borders.
 */
+
+app.ticker.add(() => {
+  circle.x += CIRCLE_VELOCITY_X;
+  circle.y += CIRCLE_VELOCITY_Y;
+
+  checkCollisions();
+});
 
 /* ==========================================================
    10. HANDLE PROMISE RESOLUTION
