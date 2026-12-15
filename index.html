@@ -29,14 +29,14 @@
         B. Keep the page's visual styling in CSS rather than
         adding inline styles throughout the HTML.
         -->
+
     <link rel="stylesheet" href="./css/style.css" />
   </head>
 
+  <!-- ==========================================================
+  3. MAIN PAGE CONTENT
+  ========================================================== -->
   <body>
-    <!-- ==========================================================
-        3. MAIN PAGE CONTENT
-        ========================================================== -->
-
     <!--
             A. Create a main container to hold the game's content.
             
@@ -56,23 +56,32 @@
             F. Optionally include a small status message to
             explain what the player is waiting for.
             -->
+    <main>
+      <h1>Pixie Pong</h1>
+      <p>
+        The objective is to make the circle touch all four borders to complete
+        the game.
+      </p>
+      <div id="game"></div>
+      <p id="status">Waiting for the game to start...</p>
+    </main>
 
     <!-- ==========================================================
             4. JAVASCRIPT CONNECTIONS
             ========================================================== -->
 
-    <!--
-                A. Load the PixiJS graphics library using its CDN
-                script reference.
-                
-                B. Link our JavaScript file located at js/script.js.
-                
-                C. Load PixiJS before our script so the library is
-                available when our JavaScript executes.
-                
-                D. Use type="module" for our JavaScript file to
+    <!--A. Load the PixiJS graphics library using its CDN
+                script reference. -->
+    <script src="https://pixijs.download/v8.17.1/pixi.min.js"></script>
+
+    <!-- B. Link our JavaScript file located at js/script.js. -->
+    <script type="module" src="./js/script.js"></script>
+
+    <!-- C. Load PixiJS before our script so the library is
+                available when our JavaScript executes. -->
+
+    <!-- D. Use type="module" for our JavaScript file to
                 support modern ES6 syntax and asynchronous
-                initialization.
-                -->
+                initialization. -->
   </body>
 </html>
