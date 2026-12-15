@@ -199,6 +199,29 @@ function lightUpBorder(borderName, borderGraphic) {
    have been hit.
 */
 
+/*
+   Choose a new outgoing angle after each collision
+   while preserving the ball's overall speed.
+*/
+
+function changeDirection(hitVerticalWall) {
+  const speed = Math.hypot(CIRCLE_VELOCITY_X, CIRCLE_VELOCITY_Y);
+
+  // Choose an angle between 20 and 70 degrees.
+  const angle = ((20 + Math.random() * 50) * Math.PI) / 180;
+
+  const xDirection = Math.sign(CIRCLE_VELOCITY_X);
+  const yDirection = Math.sign(CIRCLE_VELOCITY_Y);
+
+  if (hitVerticalWall) {
+    CIRCLE_VELOCITY_X = xDirection * speed * Math.cos(angle);
+    CIRCLE_VELOCITY_Y = yDirection * speed * Math.sin(angle);
+  } else {
+    CIRCLE_VELOCITY_X = xDirection * speed * Math.sin(angle);
+    CIRCLE_VELOCITY_Y = yDirection * speed * Math.cos(angle);
+  }
+}
+
 function checkCollisions() {
   // Calculate the boundaries inside the four borders.
   const minX = BORDER_THICKNESS + CIRCLE_RADIUS;
@@ -210,6 +233,7 @@ function checkCollisions() {
   if (circle.x >= maxX) {
     circle.x = maxX;
     CIRCLE_VELOCITY_X = -Math.abs(CIRCLE_VELOCITY_X);
+    changeDirection(true);
     lightUpBorder("right", rightBorder);
   }
 
@@ -217,6 +241,7 @@ function checkCollisions() {
   else if (circle.x <= minX) {
     circle.x = minX;
     CIRCLE_VELOCITY_X = Math.abs(CIRCLE_VELOCITY_X);
+    changeDirection(true);
     lightUpBorder("left", leftBorder);
   }
 
@@ -224,6 +249,7 @@ function checkCollisions() {
   if (circle.y >= maxY) {
     circle.y = maxY;
     CIRCLE_VELOCITY_Y = -Math.abs(CIRCLE_VELOCITY_Y);
+    changeDirection(false);
     lightUpBorder("bottom", bottomBorder);
   }
 
@@ -231,6 +257,7 @@ function checkCollisions() {
   else if (circle.y <= minY) {
     circle.y = minY;
     CIRCLE_VELOCITY_Y = Math.abs(CIRCLE_VELOCITY_Y);
+    changeDirection(false);
     lightUpBorder("top", topBorder);
   }
 
