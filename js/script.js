@@ -3,54 +3,54 @@
    ========================================================== */
 
 /* ==========================================================
-   1. INITIALIZE THE PIXIJS APPLICATION
-   ========================================================== */
+      1. DEFINE GAME SETTINGS
+    ========================================================== */
 
-/*
-   A. Create a new PixiJS Application instance.
+/* A. Store the canvas width and height as constants. */
+const GAME_WIDTH = 800;
+const GAME_HEIGHT = 800;
 
-   B. Initialize the application asynchronously.
+/* B. Define the thickness of each border. */
 
-   C. Set the canvas dimensions to 800 by 800 pixels,
-      matching the example provided in the lesson.
+/* C. Define the radius of the moving circle. */
 
-   D. Set the blue background color.
+/* D. Define the initial border color. */
 
-   E. Locate the HTML container designated for the game.
+/* E. Define the color used after a border is hit. */
 
-   F. Attach the application's canvas to that container.
+/* F. Define the color of the circle. */
 
-   G. Ensure initialization completes before attempting
-      to draw graphics or start the animation.
-*/
+/* G. Set the circle's initial position. */
+
+/* H. Set its horizontal and vertical velocities. */
+
+/* I. Use different horizontal and vertical movement values
+       to avoid a perfectly repetitive diagonal path. */
+
+/* J. Keep these settings together so they can be adjusted
+       without searching through the entire program. */
 
 /* ==========================================================
-   2. DEFINE GAME SETTINGS
+   2. INITIALIZE THE PIXIJS APPLICATION
    ========================================================== */
 
-/*
-   A. Store the canvas width and height as constants.
+/* A. Create a new PixiJS Application instance.*/
+const app = new PIXI.Application();
 
-   B. Define the thickness of each border.
+/* B. Initialize the application asynchronously.
+   C. Set the canvas dimensions to 800 by 800 pixels,
+      matching the example provided in the lesson.
+   D. Set the blue background color. */
+await app.init({
+  backgroundColor: "#3398b9",
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+});
 
-   C. Define the radius of the moving circle.
-
-   D. Define the initial border color.
-
-   E. Define the color used after a border is hit.
-
-   F. Define the color of the circle.
-
-   G. Set the circle's initial position.
-
-   H. Set its horizontal and vertical velocities.
-
-   I. Use different horizontal and vertical movement values
-      to avoid a perfectly repetitive diagonal path.
-
-   J. Keep these settings together so they can be adjusted
-      without searching through the entire program.
-*/
+/* E. Locate the HTML container designated for the game.
+   F. Attach the application's canvas to that container.
+   G. Ensure initialization completes before starting. */
+document.getElementById("game").appendChild(app.canvas);
 
 /* ==========================================================
    3. CREATE THE FOUR BORDER RECTANGLES
