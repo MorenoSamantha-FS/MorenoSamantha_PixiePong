@@ -38,6 +38,7 @@ h1 {
 main > p {
   color: #c4d6e3;
   text-align: center;
+  font-size: 1.2rem;
   line-height: 1.5;
 }
 
@@ -99,4 +100,65 @@ main {
   #game {
     margin: 16px auto;
   }
+}
+
+/* ==========================================================
+   6. VICTORY POPUP
+   ========================================================== */
+
+/* Hide the popup until the Promise resolves. */
+.hidden {
+  display: none !important;
+}
+
+/* Dark overlay covering the screen. */
+#victory-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 12, 25, 0.8);
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Neon victory message. */
+.victory-popup {
+  width: 100%;
+  max-width: 380px;
+  padding: 36px 28px;
+  text-align: center;
+  background: #17283a;
+  border: 2px solid #5ef8eb;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(94, 248, 235, 0.35);
+}
+
+.victory-popup h2 {
+  margin: 0 0 16px;
+  color: #5ef8eb;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(94, 248, 235, 0.5);
+}
+
+.victory-popup p {
+  color: #e8f5ff;
+  line-height: 1.5;
+}
+
+#play-again {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #5ef8eb;
+  color: #101827;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#play-again:hover {
+  background: #b5fffa;
 }

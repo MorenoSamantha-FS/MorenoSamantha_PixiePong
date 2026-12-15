@@ -96,17 +96,30 @@ app.stage.addChild(leftBorder);
    4. CREATE THE MOVING CIRCLE
    ========================================================== */
 
-/* A. Create a new PixiJS Graphics object. */
-const circle = new PIXI.Graphics();
+/*
+   Load a translucent glass marble image as a PixiJS Sprite.
+   Keep the variable name "circle" so our existing ticker
+   and collision detection continue working unchanged.
+*/
 
-/* B. Draw a circle using the configured radius and fill circle with color. */
-circle.circle(0, 0, CIRCLE_RADIUS).fill(CIRCLE_COLOR);
+// Load the marble texture from the assets folder.
+const marbleTexture = await PIXI.Assets.load("./assets/glass-marble.png");
 
-/* C. Position the circle near the center of the canvas. */
+// Create a Sprite using the loaded image.
+const circle = new PIXI.Sprite(marbleTexture);
+
+// Center the Sprite around its position coordinates.
+circle.anchor.set(0.5);
+
+// Size the marble, allowing room for its soft glow.
+circle.width = CIRCLE_RADIUS * 2.5;
+circle.height = CIRCLE_RADIUS * 2.5;
+
+// Position the marble in the middle of the game.
 circle.x = CIRCLE_INITIAL_X;
 circle.y = CIRCLE_INITIAL_Y;
 
-/* D. Add the circle to the PixiJS stage. */
+// Add the marble to the PixiJS stage.
 app.stage.addChild(circle);
 
 /* ==========================================================
@@ -142,25 +155,31 @@ const gameCompleted = new Promise((resolve) => {
    ========================================================== */
 
 /*
-   Record each border's first collision and change its
-   color to simulate a fluorescent tube turning on.
+   Record each border's first collision and redraw it
+   as an illuminated fluorescent tube.
 */
 
 function lightUpBorder(borderName, borderGraphic) {
   if (!hitBorders.has(borderName)) {
     hitBorders.add(borderName);
 
-    // Horizontal borders use width; vertical borders use height.
+    // Remove the original unlit rectangle.
+    borderGraphic.clear();
+
     if (borderName === "top" || borderName === "bottom") {
+      // Horizontal tube: bright base and glass highlight.
       borderGraphic
-        .clear()
         .rect(0, 0, GAME_WIDTH, BORDER_THICKNESS)
-        .fill(BORDER_ON_COLOR);
+        .fill(BORDER_ON_COLOR)
+        .rect(0, BORDER_THICKNESS / 3, GAME_WIDTH, BORDER_THICKNESS / 3)
+        .fill("#E1FFFC");
     } else {
+      // Vertical tube: bright base and glass highlight.
       borderGraphic
-        .clear()
         .rect(0, 0, BORDER_THICKNESS, GAME_HEIGHT)
-        .fill(BORDER_ON_COLOR);
+        .fill(BORDER_ON_COLOR)
+        .rect(BORDER_THICKNESS / 3, 0, BORDER_THICKNESS / 3, GAME_HEIGHT)
+        .fill("#E1FFFC");
     }
   }
 }
@@ -242,23 +261,25 @@ app.ticker.add(() => {
    ========================================================== */
 
 /*
-   Once all four unique borders have been hit, the Promise
-   resolves. The .then() handler stops the animation and
-   displays the completion alert.
+   After all four borders are hit, stop the game and
+   display a custom victory message.
 */
 
 gameCompleted.then(() => {
-  // Stop the ticker so the circle no longer moves.
+  // Stop the animation immediately when the game ends.
   app.ticker.stop();
 
-  // Update the status message in our HTML.
+  // Update the status message beneath the game.
   document.getElementById("status").textContent =
     "Game complete! All four borders have been hit!";
 
-  // Allow the final illuminated border to render before the alert.
-  setTimeout(() => {
-    alert("Congratulations! You hit all four borders!");
-  }, 200);
+  // Show the custom victory popup.
+  document.getElementById("victory-overlay").classList.remove("hidden");
+});
+
+// Restart the application when the player clicks Play Again.
+document.getElementById("play-again").addEventListener("click", () => {
+  window.location.reload();
 });
 
 /* ==========================================================
