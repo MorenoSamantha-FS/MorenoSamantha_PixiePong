@@ -11,24 +11,29 @@ const GAME_WIDTH = 800;
 const GAME_HEIGHT = 800;
 
 /* B. Define the thickness of each border. */
+const BORDER_THICKNESS = 20;
 
 /* C. Define the radius of the moving circle. */
+const CIRCLE_RADIUS = 15;
 
-/* D. Define the initial border color. */
+/* D. Define the initial border color. (lights off) */
+const BORDER_OFF_COLOR = "#566877";
 
-/* E. Define the color used after a border is hit. */
+/* E. Define the color used after a border is hit. (lights on)*/
+const BORDER_ON_COLOR = "#5EF8EB";
 
 /* F. Define the color of the circle. */
+const CIRCLE_COLOR = "#A8A9AD";
 
 /* G. Set the circle's initial position. */
+const CIRCLE_INITIAL_X = GAME_WIDTH / 2;
+const CIRCLE_INITIAL_Y = GAME_HEIGHT / 2;
 
-/* H. Set its horizontal and vertical velocities. */
-
-/* I. Use different horizontal and vertical movement values
-       to avoid a perfectly repetitive diagonal path. */
-
-/* J. Keep these settings together so they can be adjusted
-       without searching through the entire program. */
+/* H. Set its horizontal and vertical velocities.
+   I. Use different horizontal and vertical movement values
+   to avoid a perfectly repetitive diagonal path. */
+const CIRCLE_VELOCITY_X = 3;
+const CIRCLE_VELOCITY_Y = 2;
 
 /* ==========================================================
    2. INITIALIZE THE PIXIJS APPLICATION
