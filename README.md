@@ -1,85 +1,70 @@
-<!-- ==========================================================
-     PIXIE PONG - README PLAN
-     ========================================================== -->
+# Pixie Pong
 
-<!--
-     1. PROJECT TITLE
+## Project Overview
 
-     - Identify the application as Pixie Pong.
--->
+Pixie Pong is a simple browser-based game created using JavaScript and PixiJS. A ball moves around a blue playing field, bouncing off four borders.
 
-<!--
-     2. PROJECT OVERVIEW
+The objective is for the ball to touch all four unique borders. Once every border has been touched, the game stops and displays a completion message.
 
-     - Explain the purpose of the game.
-     - Describe the moving circle and four borders.
-     - Explain the required completion condition.
--->
+## Technologies Used
 
-<!--
-     3. TECHNOLOGIES USED
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- PixiJS 8
+- JavaScript Promises
 
-     - HTML5
-     - CSS3
-     - JavaScript ES6
-     - PixiJS
-     - JavaScript Promises
--->
+## Features
 
-<!--
-     4. GAME FEATURES
+- Animated ball that begins in the center of the canvas.
+- Four rectangular borders that detect collisions.
+- Automatic bouncing when the ball touches a border.
+- A JavaScript `Set` that tracks unique border collisions.
+- Fluorescent-style borders that illuminate when touched.
+- A Promise that resolves after all four borders have been hit.
+- A completion message when the game ends.
+- Responsive styling with a neon arcade theme.
 
-     - Four rectangular borders.
-     - Animated bouncing circle.
-     - Unique collision tracking.
-     - Border color changes.
-     - Promise-based completion.
-     - Completion alert.
--->
+## How to Run
 
-<!--
-     5. PROJECT STRUCTURE
+1. Download or clone this GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` using the Live Server extension or another local web server.
+4. Watch the ball bounce around the playing field until all four borders have been illuminated.
 
-     - Explain the purpose of each project file.
--->
+An internet connection is required to load PixiJS from the CDN.
 
-<!--
-     6. RUNNING THE APPLICATION
+## How It Works
 
-     - Explain how to open the project locally.
-     - Identify the PixiJS dependency.
-     - Explain any internet connection requirements.
--->
+PixiJS creates the game canvas and uses its built-in ticker to update the ball's position.
 
-<!--
-     7. HOW THE GAME WORKS
+When the ball reaches a border, the application reverses the appropriate direction and records the collision in a JavaScript `Set`. Using a `Set` ensures repeated collisions with the same border do not count as additional unique borders.
 
-     - Explain the animation ticker.
-     - Describe velocity and direction changes.
-     - Explain how collisions are detected.
-     - Explain how previously visited borders are tracked.
-     - Describe when the Promise resolves.
--->
+The game uses a Promise to track completion. Once all four borders have been recorded, the Promise resolves. Its `.then()` handler stops the animation and displays the completion message.
 
-<!--
-     8. EXTRA CREDIT FEATURE
+## Additional Feature: Border Color Changes
 
-     - Explain the border color change feature.
-     - Describe why it provides useful visual feedback.
--->
+For the assignment's additional feature, each border changes from a dim, unlit appearance to a bright fluorescent color when the ball touches it for the first time.
 
-<!--
-     9. TESTING
+Previously touched borders remain illuminated, allowing the player to see which borders have been completed.
 
-     - Summarize successful collision tests.
-     - Confirm the completion condition works.
-     - Document any known limitations.
--->
+## Project Structure
 
-<!--
-     10. AUTHOR AND COURSE
+```text
+MorenoSamantha_PixiePong/
+├── assets/
+│   └── glass-marble.png
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── index.html
+├── README.md
+└── .gitignore
+```
 
-     - Samantha Moreno
-     - Full Sail University
-     - WDV3322-O
--->
+## Author
+
+Samantha Moreno  
+Full Sail University  
+WDV3322-O 01
