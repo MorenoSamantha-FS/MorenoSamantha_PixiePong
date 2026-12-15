@@ -14,7 +14,7 @@ const GAME_HEIGHT = 800;
 const BORDER_THICKNESS = 30;
 
 /* C. Define the radius of the moving circle. */
-const CIRCLE_RADIUS = 15;
+const CIRCLE_RADIUS = 35;
 
 /* D. Define the initial border color. (lights off) */
 const BORDER_OFF_COLOR = "#566877";
@@ -242,22 +242,24 @@ app.ticker.add(() => {
    ========================================================== */
 
 /*
-   A. Attach a .then() handler to the game Promise.
-
-   B. Execute this handler only after the Promise resolves.
-
-   C. Stop the PixiJS ticker to freeze the animation.
-
-   D. Keep the completed border colors visible.
-
-   E. Display a browser alert informing the player that
-      the circle has successfully hit all four borders.
-
-   F. Avoid displaying multiple completion alerts.
-
-   G. Leave the final game state visible after the user
-      dismisses the alert.
+   Once all four unique borders have been hit, the Promise
+   resolves. The .then() handler stops the animation and
+   displays the completion alert.
 */
+
+gameCompleted.then(() => {
+  // Stop the ticker so the circle no longer moves.
+  app.ticker.stop();
+
+  // Update the status message in our HTML.
+  document.getElementById("status").textContent =
+    "Game complete! All four borders have been hit!";
+
+  // Allow the final illuminated border to render before the alert.
+  setTimeout(() => {
+    alert("Congratulations! You hit all four borders!");
+  }, 200);
+});
 
 /* ==========================================================
    11. TESTING AND DEBUGGING
