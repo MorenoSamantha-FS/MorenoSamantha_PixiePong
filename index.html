@@ -7,15 +7,9 @@
      ========================================================== -->
 
 <!--
-     A. Declare HTML5 as the document type.
+     A. Use Emmet (!) to generate the HTML5 boilerplate.
 
-     B. Set the document language to English.
-
-     C. Create the head section.
-
-     D. Add character encoding and viewport settings.
-
-     E. Give the browser tab a descriptive page title.
+     B. Update the document title to "Pixie Pong".
 -->
 
 <!-- ==========================================================
@@ -23,10 +17,11 @@
      ========================================================== -->
 
 <!--
-     A. Connect our external CSS stylesheet.
+     A. Link the external stylesheet located at
+        css/style.css.
 
-     B. Keep visual presentation separate from the
-        application's structure and JavaScript logic.
+     B. Keep the page's visual styling in CSS rather than
+        adding inline styles throughout the HTML.
 -->
 
 <!-- ==========================================================
@@ -34,21 +29,23 @@
      ========================================================== -->
 
 <!--
-     A. Create the body of the page.
+     A. Create a main container to hold the game's content.
 
-     B. Add a main container for the application.
+     B. Add a heading identifying the game as "Pixie Pong".
 
-     C. Include a heading identifying the game as Pixie Pong.
+     C. Include a short description explaining the objective:
+        the circle must touch all four borders to complete
+        the game.
 
-     D. Add a short explanation of the game's objective.
+     D. Create a dedicated container where PixiJS will
+        display the game canvas.
 
-     E. Create a dedicated container for the PixiJS canvas.
+     E. Give this container the ID "game" so JavaScript
+        can locate it using the DOM and attach the PixiJS
+        canvas.
 
-     F. Assign an ID to the canvas container so JavaScript
-        can locate it and attach the application.
-
-     G. Optionally provide a small area for game status
-        information outside the canvas.
+     F. Optionally include a small status message to
+        explain what the player is waiting for.
 -->
 
 <!-- ==========================================================
@@ -56,12 +53,15 @@
      ========================================================== -->
 
 <!--
-     A. Load the PixiJS graphics library.
+     A. Load the PixiJS graphics library using its CDN
+        script reference.
 
-     B. Load our external JavaScript file.
+     B. Link our JavaScript file located at js/script.js.
 
-     C. Ensure PixiJS is available before our game code runs.
+     C. Load PixiJS before our script so the library is
+        available when our JavaScript executes.
 
-     D. Use a consistent PixiJS version so the code matches
-        the graphics API we implement.
+     D. Use type="module" for our JavaScript file to
+        support modern ES6 syntax and asynchronous
+        initialization.
 -->
