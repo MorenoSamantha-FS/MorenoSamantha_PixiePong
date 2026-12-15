@@ -6,76 +6,97 @@
    1. GLOBAL PAGE STYLES
    ========================================================== */
 
-/*
-   A. Reset default page margins.
+/* Establish a consistent layout and dark arcade theme. */
 
-   B. Apply consistent box sizing.
+* {
+  box-sizing: border-box;
+}
 
-   C. Choose a readable font.
-
-   D. Set the page background color.
-
-   E. Ensure the layout works on different screen sizes.
-*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #101827;
+  color: #e8f5ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
 /* ==========================================================
    2. PAGE HEADER
    ========================================================== */
 
-/*
-   A. Style the Pixie Pong heading.
+/* Give the game title a fluorescent arcade appearance. */
 
-   B. Center the heading above the game.
+h1 {
+  margin: 0 0 12px;
+  color: #5ef8eb;
+  font-size: 2.5rem;
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(94, 248, 235, 0.5);
+}
 
-   C. Add appropriate spacing.
-
-   D. Style a short explanation of the objective.
-
-   E. Maintain sufficient contrast for readability.
-*/
+main > p {
+  color: #c4d6e3;
+  text-align: center;
+  line-height: 1.5;
+}
 
 /* ==========================================================
    3. GAME CONTAINER
    ========================================================== */
 
 /*
-   A. Center the PixiJS canvas horizontally.
-
-   B. Keep the canvas within the available screen width.
-
-   C. Preserve the canvas's square proportions.
-
-   D. Add spacing around the game.
-
-   E. Avoid clipping the game's visible borders.
+   Center the game and allow the canvas to shrink on
+   smaller screens without changing its game coordinates.
 */
+
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+#game {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto;
+  width: 100%;
+}
 
 /* ==========================================================
    4. CANVAS DISPLAY
    ========================================================== */
 
-/*
-   A. Make the canvas display as a block element.
+/* Preserve the square game canvas at any screen width. */
 
-   B. Prevent unwanted inline-element spacing.
-
-   C. Allow the canvas to scale down on smaller screens.
-
-   D. Keep the actual game coordinates consistent with
-      the dimensions configured in JavaScript.
-*/
+#game canvas {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  box-shadow: 0 0 24px rgba(94, 248, 235, 0.18);
+}
 
 /* ==========================================================
    5. RESPONSIVE LAYOUT
    ========================================================== */
 
-/*
-   A. Adjust page spacing on smaller screens.
+/* Reduce spacing and title size on smaller screens. */
 
-   B. Reduce heading sizes if needed.
+@media (max-width: 600px) {
+  main {
+    padding: 20px 12px;
+  }
 
-   C. Keep the full game visible without horizontal
-      scrolling.
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
 
-   D. Preserve the game's proportions when resized.
-*/
+  #game {
+    margin: 16px auto;
+  }
+}
