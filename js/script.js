@@ -11,7 +11,7 @@ const GAME_WIDTH = 800;
 const GAME_HEIGHT = 800;
 
 /* B. Define the thickness of each border. */
-const BORDER_THICKNESS = 20;
+const BORDER_THICKNESS = 30;
 
 /* C. Define the radius of the moving circle. */
 const CIRCLE_RADIUS = 15;
@@ -61,116 +61,81 @@ document.getElementById("game").appendChild(app.canvas);
    3. CREATE THE FOUR BORDER RECTANGLES
    ========================================================== */
 
-/*
-   A. Create a graphics object for the top border.
+/* A. Create the top border along the upper edge. */
+const topBorder = new PIXI.Graphics();
 
-      - Position it along the top edge of the canvas.
-      - Give it the desired thickness.
-      - Extend it across the canvas width.
+topBorder.rect(0, 0, GAME_WIDTH, BORDER_THICKNESS).fill(BORDER_OFF_COLOR);
 
-   B. Create a graphics object for the right border.
+app.stage.addChild(topBorder);
 
-      - Position it along the right edge.
-      - Extend it vertically along the canvas height.
+/* B. Create the right border along the right edge. */
+const rightBorder = new PIXI.Graphics();
 
-   C. Create a graphics object for the bottom border.
+rightBorder.rect(0, 0, BORDER_THICKNESS, GAME_HEIGHT).fill(BORDER_OFF_COLOR);
 
-      - Position it along the bottom edge.
-      - Extend it across the canvas width.
+rightBorder.x = GAME_WIDTH - BORDER_THICKNESS;
 
-   D. Create a graphics object for the left border.
+app.stage.addChild(rightBorder);
 
-      - Position it along the left edge.
-      - Extend it vertically along the canvas height.
+/* C. Create the bottom border along the bottom edge. */
+const bottomBorder = new PIXI.Graphics();
 
-   E. Give all four borders their initial color.
+bottomBorder.rect(0, 0, GAME_WIDTH, BORDER_THICKNESS).fill(BORDER_OFF_COLOR);
+bottomBorder.y = GAME_HEIGHT - BORDER_THICKNESS;
 
-   F. Add the four graphics objects to the PixiJS stage.
+app.stage.addChild(bottomBorder);
 
-   G. Keep references to the individual border objects
-      so their colors can be updated independently.
-*/
+/* D. Create the left border along the left edge. */
+const leftBorder = new PIXI.Graphics();
+
+leftBorder.rect(0, 0, BORDER_THICKNESS, GAME_HEIGHT).fill(BORDER_OFF_COLOR);
+
+app.stage.addChild(leftBorder);
 
 /* ==========================================================
    4. CREATE THE MOVING CIRCLE
    ========================================================== */
 
-/*
-   A. Create a new PixiJS Graphics object.
+/* A. Create a new PixiJS Graphics object. */
+const circle = new PIXI.Graphics();
 
-   B. Draw a circle using the configured radius.
+/* B. Draw a circle using the configured radius and fill circle with color. */
+circle.circle(0, 0, CIRCLE_RADIUS).fill(CIRCLE_COLOR);
 
-   C. Fill the circle with the selected color.
+/* C. Position the circle near the center of the canvas. */
+circle.x = CIRCLE_INITIAL_X;
+circle.y = CIRCLE_INITIAL_Y;
 
-   D. Position the circle near the center of the canvas.
-
-   E. Add the circle to the PixiJS stage.
-
-   F. Store its horizontal velocity.
-
-   G. Store its vertical velocity.
-
-   H. Keep the circle's position separate from the
-      velocity values that determine its movement.
-*/
+/* D. Add the circle to the PixiJS stage. */
+app.stage.addChild(circle);
 
 /* ==========================================================
    5. TRACK BORDER COLLISIONS
    ========================================================== */
 
 /*
-   A. Create a data structure to remember which borders
-      the circle has touched.
-
-   B. Track four independent collision states:
-
-      - Top border: not yet hit.
-      - Right border: not yet hit.
-      - Bottom border: not yet hit.
-      - Left border: not yet hit.
-
-   C. Change a border's collision state when the
-      moving circle touches that border.
-
-   D. Preserve previous collision states so the game
-      remembers every unique border already hit.
-
-   E. Prevent repeated collisions with the same border
-      from counting as additional completed borders.
-
-   F. Create a way to check whether all four collision
-      states have become true.
+   Use a Set to track unique border collisions.
+   A border is recorded only once, even if the ball
+   touches it multiple times.
 */
+
+const hitBorders = new Set();
 
 /* ==========================================================
    6. CREATE THE GAME COMPLETION PROMISE
    ========================================================== */
 
 /*
-   A. Create a new Promise that represents the completion
-      of the Pixie Pong game.
-
-   B. Keep the Promise pending while the circle continues
-      moving around the canvas.
-
-   C. Make the Promise's resolve function available to the
-      collision-checking logic.
-
-   D. Do not resolve the Promise when only one, two, or
-      three unique borders have been touched.
-
-   E. Check the recorded collision states whenever a
-      border is hit.
-
-   F. Resolve the Promise once all four collision states
-      are true.
-
-   G. Ensure the completion condition is triggered only
-      once, even if more collision checks occur.
-
-   H. Use the Promise to communicate that the game has
-      reached its required completion condition.
+   Keep the Promise pending until all four unique borders
+   have been touched. Save its resolve function so our
+   collision logic can signal when the game is complete.
 */
+
+let resolveGame;
+
+const gameCompleted = new Promise((resolve) => {
+  resolveGame = resolve;
+});
 
 /* ==========================================================
    7. IMPLEMENT BORDER COLOR CHANGES
